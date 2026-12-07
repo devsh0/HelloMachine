@@ -1,3 +1,12 @@
+## Note
+Very early iteration of FFM APIs didn't allow executing code that was not sourced from a pre-existing library. This
+prototype was designed to work around that limitation; since direct execution of the mapped code was not possible, a
+JVM-safe signal was hooked at runtime with the callback pointing to the shellcode (see [this](https://github.com/devsh0/HelloMachine/tree/13c8d9d39b654e2671b719b5658ee61943c8e2c4)
+revision for instance). Once hooked, merely raising the signal prompted Linux to invoke the callback and execute the
+shellcode in signal-handling context. That was the whole "hack". The "load allowed only from library" restriction has been
+lifted since, hence the current version simply maps the raw machine code and calls it via a conventional `MethodHandle`.
+Still worthy of a prototype, but nowhere near as exciting.
+
 ## Intro
 Java 21 introduced the Foreign Function and Memory API which greatly simplifies interacting
 with native code and libraries. With the ability to call system APIs directly from Java, it
